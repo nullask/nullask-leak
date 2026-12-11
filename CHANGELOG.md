@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.0
+
+- Add the Python, Go and Rust SDKs. Each language gives the same result.
+- Add TypeScript types.
+- Remove viem. The JavaScript package has no dependencies.
+- Fix: a call with capital letters in its selector was not decoded.
+- Fix: a very large amount was not exact.
+
 ## v0.1.0
 
 - Score a prompt, a trade plan or a JSON-RPC call from 0 to 100.
