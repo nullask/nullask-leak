@@ -13,3 +13,8 @@ export declare function rpcCalls(text: string): RpcCall[];
 export declare function report(text: string): Report;
 /** One sentence about the score. */
 export declare function verdict(score: number): string;
+/** The calls that the decoder knows. The numbers are the places of the values in the data, in words of 32 bytes. */
+export declare const calls: { name: string; selector: string; words: number; side: string; sell?: number; buy?: number; amount?: number; path?: number; wallet?: number; own?: boolean }[];
+export interface LeakScore { trades: { trade: string; guess: string | null; right: boolean }[]; right: number; score: number }
+/** How often an attacker guesses the next trade in a log, from 0 to 100. It is null for a log with no trade. */
+export declare function leakScore(text: string): LeakScore | null;

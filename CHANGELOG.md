@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.0
+
+- Add the Leak Score: how often an attacker guesses the next trade in a log.
+- Read the trade inside a signed transaction.
+
 ## v0.10.1
 
 - Fix: a token that touches a size was not found, for example "12ETH".

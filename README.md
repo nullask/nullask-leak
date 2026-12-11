@@ -33,9 +33,9 @@ cat rpc.log | npx -y github:nullask/nullask-leak --json
 | Language | Install |
 |---|---|
 | JavaScript, TypeScript | `npm install github:nullask/nullask-leak` |
-| Python | `pip install "nullask-leak @ git+https://github.com/nullask/nullask-leak@v0.10.1#subdirectory=python"` |
-| Go | `go get github.com/nullask/nullask-leak/go@v0.10.1` |
-| Rust | `cargo add nullask-leak --git https://github.com/nullask/nullask-leak --tag v0.10.1` |
+| Python | `pip install "nullask-leak @ git+https://github.com/nullask/nullask-leak@v0.11.0#subdirectory=python"` |
+| Go | `go get github.com/nullask/nullask-leak/go@v0.11.0` |
+| Rust | `cargo add nullask-leak --git https://github.com/nullask/nullask-leak --tag v0.11.0` |
 
 JavaScript and TypeScript:
 
@@ -74,7 +74,7 @@ let r = nullask_leak::report("Buy 12 ETH with USDC");
 assert!(r.score < 50, "This request shows the trade.");
 ```
 
-All languages have the same functions and the same rules. They use the same test file, `vectors.json`.
+All languages have the same rules. They use the same test file, `vectors.json`. `leakScore` is in the JavaScript package only.
 
 | Function | Result |
 |---|---|
@@ -82,6 +82,7 @@ All languages have the same functions and the same rules. They use the same test
 | `scan(text)` | Each find with its place in the text |
 | `rpcCalls(text)` | The JSON-RPC calls in the text |
 | `verdict(score)` | One sentence about the score |
+| `leakScore(text)` | How often an attacker guesses the next trade in a log |
 
 ## The score
 
@@ -101,7 +102,19 @@ Each type adds its points one time. The maximum is 100.
 
 We selected the points. They are not a measured probability.
 
+## The Leak Score
+
+The score above is for one request. The Leak Score is for a full log with prices and trades:
+
+```sh
+cat traffic.jsonl | npx -y github:nullask/nullask-leak
+```
+
+An attacker reads the calls in order. Before each trade, it guesses the pair that the agent asked about the most. The Leak Score is the part of the trades that it guessed right, from 0 to 100. [nullask-proxy](https://github.com/nullask/nullask-mcp#nullask-proxy) writes this log. The attacker does not see a call that has `"route": "private"`.
+
 ## Limits
+
+- The attacker of the Leak Score is simple. A real attacker can know more.
 
 - The rules know English words and a fixed list of tokens.
 - The decoder knows ten common calls. For another call, it shows the address of the contract.

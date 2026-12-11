@@ -1,6 +1,6 @@
 import spec from "./spec.js";
 
-export const kinds = spec.kinds;
+export const { kinds, calls } = spec;
 const rules = spec.rules.map((r) => ({ ...r, re: new RegExp(r.re, r.any ? "dgi" : "dg") }));
 const tokenAt = (address) => spec.tokens.find((t) => t.address === address.toLowerCase());
 
@@ -92,3 +92,54 @@ export function report(text) {
 
 /** One sentence about the score. */
 export const verdict = (score) => (spec.verdicts.find((v) => score >= v.min) ?? spec.verdicts.at(-1)).text;
+
+/** The part of a signed transaction that shows the trade: `{ to, data }`. */
+function signed(raw) {
+  if (typeof raw !== "string" || !/^0x([0-9a-f]{2}){2,}$/i.test(raw)) return null;
+  const type = parseInt(raw.slice(2, 4), 16), hex = raw.slice(type < 0x80 ? 4 : 2);
+  const item = (at) => { // one RLP item: where its content starts and ends
+    const b = parseInt(hex.slice(at, at + 2), 16);
+    if (b < 0x80) return [at, at + 2];
+    const n = b - (b < 0xc0 ? 0x80 : 0xc0);
+    if (n <= 55) return [at + 2, at + 2 + n * 2];
+    const start = at + 2 + (n - 55) * 2;
+    return [start, start + parseInt(hex.slice(at + 2, start), 16) * 2];
+  };
+  const items = [];
+  for (let [at] = item(0); at < hex.length && items.length < 8; ) {
+    const [start, end] = item(at);
+    items.push("0x" + hex.slice(start, end));
+    at = end;
+  }
+  const to = type >= 0x80 ? 3 : type === 1 ? 4 : 5;
+  return { to: items[to], data: items[to + 2] };
+}
+
+function pairOf({ method, params = [] }) {
+  const tx = method === "eth_sendRawTransaction" ? signed(params[0]) : /^eth_(call|estimateGas|sendTransaction)$/.test(method) ? params[0] : null;
+  const data = tx?.data ?? tx?.input;
+  if (typeof data !== "string" || typeof tx.to !== "string") return null;
+  const tokens = (decode(data, tx.to) ?? []).filter(([kind]) => kind === "token").map(([, value]) => value);
+  return tokens.length === 2 ? tokens.join(" to ") : null;
+}
+
+/**
+ * The Leak Score of a log: how often an attacker guesses the next trade. `{ trades, right, score }`, or null for a log with no trade.
+ * The attacker reads the calls in order. Before each sent trade, it guesses the pair that the agent asked about the most, or the newest one.
+ * A call with `"route": "private"` did not go to the provider, so the attacker does not see it.
+ */
+export function leakScore(text) {
+  const trades = [];
+  let seen = [];
+  for (const call of rpcCalls(text)) {
+    const pair = pairOf(call);
+    if (!pair) continue;
+    if (!call.method.startsWith("eth_send")) { if (call.route !== "private") seen.push(pair); continue; }
+    const times = (p) => seen.filter((x) => x === p).length;
+    const guess = seen.reduce((best, p) => (best !== null && times(best) > times(p) ? best : p), null);
+    trades.push({ trade: pair, guess, right: guess === pair });
+    seen = [];
+  }
+  const right = trades.filter((t) => t.right).length;
+  return trades.length ? { trades, right, score: Math.round((100 * right) / trades.length) } : null;
+}
