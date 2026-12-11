@@ -44,7 +44,7 @@ export default {
     { kind: "time", re: re`\b(?:below|above|under|reaches|hits)\s+\$?${num}\b`, any: true },
     { kind: "chain", re: re`\bon (Base)\b|\b(?:ethereum|mainnet|arbitrum|optimism|polygon|solana|avalanche|hyperliquid|hyperevm|elysium|robinhood chain|bnb chain)\b`, any: true },
     { kind: "amount", re: re`(\$${num})\b|\b(${num})\s*(?:%|(?:${T}|${low})\b)|\b(\d{1,3}(?:,\d{3})+(?:\.\d+)?)\b` },
-    { kind: "token", re: re`\$[A-Z]{2,10}\b|\b(?:${T}|${low})\b` },
+    { kind: "token", re: re`\$[A-Z]{2,10}\b|\b(?:\d[\d,.]*[kKmM]?)?(${T}|${low})\b` },
     { kind: "side", re: re`\b(?:buy|sell|swap|quote|bridge|pay|send|transfer|rebalance|go long|go short)(?:s|ing)?\b`, any: true },
     { kind: "plan", re: re`\b(?:we|i) (?:hold|own|plan to|want to)\b|\bmy (?:fund|bag|position|portfolio|strategy)\b|\b(?:stop[- ]loss|take[- ]profit)\b`, any: true },
   ],

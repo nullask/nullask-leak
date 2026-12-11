@@ -116,7 +116,7 @@
     },
     {
       "kind": "token",
-      "re": "\\$[A-Z]{2,10}\\b|\\b(?:ETH|WETH|STETH|USDC|USDT|DAI|USDG|WBTC|BTC|SOL|ARB|LINK|UNI|AAVE|PEPE|SHIB|HYPE|BNB|AVAX|DOGE|XRP|MKR|LDO|CRV|ENA|NASK|eth|weth|usdc|usdt|dai|wbtc|btc|bitcoin|ether)\\b"
+      "re": "\\$[A-Z]{2,10}\\b|\\b(?:\\d[\\d,.]*[kKmM]?)?(ETH|WETH|STETH|USDC|USDT|DAI|USDG|WBTC|BTC|SOL|ARB|LINK|UNI|AAVE|PEPE|SHIB|HYPE|BNB|AVAX|DOGE|XRP|MKR|LDO|CRV|ENA|NASK|eth|weth|usdc|usdt|dai|wbtc|btc|bitcoin|ether)\\b"
     },
     {
       "kind": "side",
