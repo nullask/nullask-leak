@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nullask-leak"
+version = "0.10.0"
+description = "Find what a request gives away before an AI agent sends it."
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Nullask" }]
+urls = { Repository = "https://github.com/nullask/nullask-leak" }
+
+[tool.setuptools]
+packages = ["nullask_leak"]
+
+[tool.setuptools.package-data]
+nullask_leak = ["spec.json", "py.typed"]
