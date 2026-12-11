@@ -1,0 +1,38 @@
+{
+  "name": "nullask-leak",
+  "version": "0.1.0",
+  "description": "Find what a request gives away before an AI agent sends it. Scores a prompt, a trade plan or a JSON-RPC call from 0 to 100.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nullask/nullask-leak#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nullask/nullask-leak.git"
+  },
+  "bugs": "https://github.com/nullask/nullask-leak/issues",
+  "author": "Nullask",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "nullask-leak": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "nullask",
+    "ai-agents",
+    "privacy",
+    "leak-test",
+    "json-rpc"
+  ],
+  "dependencies": {
+    "viem": "2.58.6"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
