@@ -33,9 +33,9 @@ cat rpc.log | npx -y github:nullask/nullask-leak --json
 | Language | Install |
 |---|---|
 | JavaScript, TypeScript | `npm install github:nullask/nullask-leak` |
-| Python | `pip install "nullask-leak @ git+https://github.com/nullask/nullask-leak@v0.10.0#subdirectory=python"` |
-| Go | `go get github.com/nullask/nullask-leak/go@v0.10.0` |
-| Rust | `cargo add nullask-leak --git https://github.com/nullask/nullask-leak --tag v0.10.0` |
+| Python | `pip install "nullask-leak @ git+https://github.com/nullask/nullask-leak@v0.10.1#subdirectory=python"` |
+| Go | `go get github.com/nullask/nullask-leak/go@v0.10.1` |
+| Rust | `cargo add nullask-leak --git https://github.com/nullask/nullask-leak --tag v0.10.1` |
 
 JavaScript and TypeScript:
 

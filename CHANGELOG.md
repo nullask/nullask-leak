@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.1
+
+- Fix: a token that touches a size was not found, for example "12ETH".
+
 ## v0.10.0
 
 - Add the Python, Go and Rust SDKs. Each language gives the same result.

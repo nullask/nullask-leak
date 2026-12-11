@@ -1,6 +1,6 @@
 {
   "name": "nullask-leak",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Find what a request gives away before an AI agent sends it. Scores a prompt, a trade plan or a JSON-RPC call from 0 to 100.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/nullask/nullask-leak#readme",
