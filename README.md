@@ -30,9 +30,14 @@ cat rpc.log | npx -y github:nullask/nullask-leak --json
 
 ## Use it in code
 
-```sh
-npm install github:nullask/nullask-leak
-```
+| Language | Install |
+|---|---|
+| JavaScript, TypeScript | `npm install github:nullask/nullask-leak` |
+| Python | `pip install "nullask-leak @ git+https://github.com/nullask/nullask-leak@v0.10.0#subdirectory=python"` |
+| Go | `go get github.com/nullask/nullask-leak/go@v0.10.0` |
+| Rust | `cargo add nullask-leak --git https://github.com/nullask/nullask-leak --tag v0.10.0` |
+
+JavaScript and TypeScript:
 
 ```js
 import { report } from "nullask-leak";
@@ -40,6 +45,36 @@ import { report } from "nullask-leak";
 const { score, finds } = report("Buy 12 ETH with USDC");
 if (score >= 50) throw new Error("This request shows the trade.");
 ```
+
+Python:
+
+```python
+from nullask_leak import report
+
+r = report("Buy 12 ETH with USDC")
+if r.score >= 50:
+    raise SystemExit("This request shows the trade.")
+```
+
+Go:
+
+```go
+import leak "github.com/nullask/nullask-leak/go"
+
+r := leak.Report("Buy 12 ETH with USDC")
+if r.Score >= 50 {
+	log.Fatal("This request shows the trade.")
+}
+```
+
+Rust:
+
+```rust
+let r = nullask_leak::report("Buy 12 ETH with USDC");
+assert!(r.score < 50, "This request shows the trade.");
+```
+
+All languages have the same functions and the same rules. They use the same test file, `vectors.json`.
 
 | Function | Result |
 |---|---|
